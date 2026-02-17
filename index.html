@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo de Cibersegurança | DuarttHub</title>
+    <meta name="description" content="Aprenda sobre os principais ataques hackers: Phishing, DDoS, SQL Injection e mais. Teste seus conhecimentos com nosso quiz interativo.">
+    <style>
+        :root {
+            --primary-color: #00ff41; /* Hacker Green */
+            --secondary-color: #0ea5e9; /* Tech Blue */
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --text-main: #c9d1d9;
+            --text-header: #ffffff;
+            --border-color: #30363d;
+            --danger-color: #ff4d4d;
+            --success-color: #00ff41;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Hero --- */
+        header {
+            background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.8) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle at center, #1f2937 0%, var(--bg-dark) 70%);
+        }
+
+        h1 {
+            color: var(--text-header);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--secondary-color);
+        }
+
+        /* --- Grid de Conteúdo --- */
+        .attacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--secondary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary-color);
+        }
+
+        .card h3 {
+            color: var(--text-header);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            color: var(--primary-color);
+            font-size: 1.2em;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--secondary-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* --- Quiz Section --- */
+        #quiz-section {
+            background-color: var(--bg-card);
+            border-top: 2px solid var(--primary-color);
+            padding: 4rem 0;
+            margin-top: 4rem;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .quiz-container {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-text {
+            color: var(--text-header);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        label.option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        label.option:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--primary-color);
+        }
+
+        /* Feedback visual */
+        .correct-answer {
+            border-color: var(--success-color) !important;
+            background-color: rgba(0, 255, 65, 0.1) !important;
+            color: var(--text-header);
+        }
+
+        .wrong-answer {
+            border-color: var(--danger-color) !important;
+            background-color: rgba(255, 77, 77, 0.1) !important;
+            opacity: 0.7;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover:not(:disabled) {
+            box-shadow: 0 0 15px var(--primary-color);
+            transform: scale(1.02);
+        }
+
+        button:disabled {
+            background-color: #555;
+            color: #888;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        #result-display {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            min-height: 30px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        /* SQL Modal Info */
+        .dev-note {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px dashed var(--secondary-color);
+            padding: 1rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .attacks-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-weight: bold; font-size: 1.2rem; color: var(--text-header);">
+                    <span style="color: var(--primary-color);">DEV</span>SEC
+                </div>
+                <nav>
+                    <a href="#attacks" style="color: var(--text-main); text-decoration: none; margin-left: 20px;">Ataques</a>
+                    <a href="#quiz-section" style="color: var(--primary-color); text-decoration: none; margin-left: 20px; font-weight: bold;">Quiz</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Guia de <span id="typing-effect">Ataques Hackers</span></h1>
+            <p class="subtitle">Entenda como funcionam as principais vulnerabilidades da web, desde injeções SQL até engenharia social, e aprenda a se proteger.</p>
+        </div>
+    </div>
+
+    <main class="container" id="attacks">
+        <div class="dev-note">
+            <strong>// Nota do Desenvolvedor (Backend Architecture):</strong><br>
+            Este sistema frontend utiliza um array JSON local para o Quiz. Em um ambiente de produção real (LAMP Stack), utilizaríamos:<br>
+            <code>SELECT * FROM questions ORDER BY RAND() LIMIT 10;</code> para buscar perguntas dinâmicas.
+        </div>
+
+        <div class="attacks-grid">
+            <!-- Cards de Conteúdo Baseados no Vídeo -->
+            <div class="card">
+                <span class="tag">Engenharia Social</span>
+                <h3><span class="card-icon">&#9760;</span> Phishing</h3>
+                <p>Técnica onde o atacante finge ser uma entidade confiável (banco, google) para enganar a vítima e obter dados sensíveis como senhas e cartões.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Invasão</span>
+                <h3><span class="card-icon">&#128427;</span> Clickjacking</h3>
+                <p>O hacker sobrepõe botões invisíveis em cima de elementos legítimos. Você acha que está clicando em "Download", mas está autorizando sua webcam.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Infraestrutura</span>
+                <h3><span class="card-icon">&#128293;</span> DDoS</h3>
+                <p>Negação de Serviço Distribuída. Milhões de dispositivos zumbis acessam um servidor simultaneamente para sobrecarregá-lo e derrubá-lo.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Banco de Dados</span>
+                <h3><span class="card-icon">&#128187;</span> SQL Injection</h3>
+                <p>Falha crítica onde comandos SQL são inseridos em campos de input, permitindo login sem senha ou roubo completo do banco de dados.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Rede</span>
+                <h3><span class="card-icon">&#128246;</span> Man-in-the-Middle</h3>
+                <p>O atacante intercepta a comunicação entre duas partes (ex: WiFi público), podendo ler ou alterar as mensagens sem que ninguém perceba.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Força Bruta</span>
+                <h3><span class="card-icon">&#128273;</span> Credential Stuffing</h3>
+                <p>Uso de logins vazados de um site para tentar acessar outros serviços (Netflix, PayPal), explorando o hábito de reutilizar senhas.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Malware</span>
+                <h3><span class="card-icon">&#9888;</span> Drive-by Download</h3>
+                <p>Download automático de software malicioso apenas ao visitar um site infectado ou visualizar um anúncio pop-up, sem clique do usuário.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">DNS</span>
+                <h3><span class="card-icon">&#127760;</span> DNS Poisoning</h3>
+                <p>Corrupção do sistema de nomes de domínio. Mesmo digitando o URL correto (ex: paypal.com), o usuário é levado a um IP falso controlado pelo hacker.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Hardware</span>
+                <h3><span class="card-icon">&#128250;</span> IoT Exploitation</h3>
+                <p>Hacking de dispositivos inteligentes (Smart TVs, Câmeras). Comum para espionagem em massa ou criação de botnets.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Web</span>
+                <h3><span class="card-icon">&#10006;</span> XSS (Cross-Site Scripting)</h3>
+                <p>Injeção de scripts maliciosos em sites confiáveis. O código roda no navegador de outros visitantes, podendo roubar cookies de sessão.</p>
+            </div>
+            
+            <div class="card">
+                <span class="tag">URL</span>
+                <h3><span class="card-icon">&#9997;</span> Typosquatting</h3>
+                <p>Registro de domínios com erros de digitação comuns (ex: gogle.com). Quem erra o endereço cai em um site malicioso.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Avançado</span>
+                <h3><span class="card-icon">&#9762;</span> Zero-Day Exploit</h3>
+                <p>Ataque que explora uma falha de segurança desconhecida pelo fabricante do software (como o Stuxnet), antes que haja correção.</p>
+            </div>
+        </div>
+    </main>
+
+    <section id="quiz-section">
+        <div class="container">
+            <div class="quiz-header">
+                <h2>Teste de Conhecimento</h2>
+                <p>Responda as perguntas abaixo. As questões mudam a cada atualização da página.</p>
+            </div>
+
+            <div class="quiz-container">
+                <form id="quiz-form">
+                    <div id="questions-container">
+                        <!-- Perguntas serão injetadas via JS -->
+                        <div style="text-align: center; padding: 20px;">Carregando banco de questões...</div>
+                    </div>
+
+                    <div class="controls">
+                        <button type="button" id="btn-calculate" onclick="calculateScore()">Calcular Nota</button>
+                        <div id="result-display"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; Halex System&reg</p>
+    </footer>
+
+    <script>
+        /**
+         * BANCO DE DADOS DE QUESTÕES (MOCK SQL)
+         * Simula uma tabela 'quiz_questions' com 25 entradas.
+         */
+        const questionPool = [
+            {
+                id: 1,
+                question: "O que caracteriza um ataque de 'Clickjacking'?",
+                options: [
+                    "Roubar senhas via e-mail falso",
+                    "Sobrepor botões invisíveis para enganar o clique do usuário",
+                    "Derrubar um servidor com tráfego",
+                    "Interceptar Wi-Fi público"
+                ],
+                correct: 1 // Index da resposta correta (0-3)
+            },
+            {
+                id: 2,
+                question: "Qual a melhor defesa contra 'Credential Stuffing'?",
+                options: [
+                    "Usar antivírus pago",
+                    "Não clicar em anúncios",
+                    "Usar senhas únicas e diferentes para cada serviço",
+                    "Reiniciar o roteador diariamente"
+                ],
+                correct: 2
+            },
+            {
+                id: 3,
+                question: "O que é um ataque DDoS?",
+                options: [
+                    "Deep Domain Service",
+                    "Download Direto de Segurança",
+                    "Negação de Serviço Distribuída (sobrecarga de servidor)",
+                    "Deletar Dados do Sistema"
+                ],
+                correct: 2
+            },
+            {
+                id: 4,
+                question: "Como o SQL Injection afeta um site?",
+                options: [
+                    "Injeta código malicioso no banco de dados através de inputs",
+                    "Cria pop-ups de propaganda",
+                    "Desliga o monitor do usuário",
+                    "Acelera o processador do servidor"
+                ],
+                correct: 0
+            },
+            {
+                id: 5,
+                question: "O que é Phishing?",
+                options: [
+                    "Pescar peixes digitais em jogos",
+                    "Técnica de enganar usuários fingindo ser uma entidade confiável",
+                    "Um software de edição de fotos",
+                    "Uma linguagem de programação"
+                ],
+                correct: 1
+            },
+            {
+                id: 6,
+                question: "O que define um ataque 'Man-in-the-Middle'?",
+                options: [
+                    "Um homem que fica no meio da rua",
+                    "Um vírus que apaga o HD",
+                    "Interceptação e alteração de comunicação entre duas partes",
+                    "Bloqueio de acesso ao Google"
+                ],
+                correct: 2
+            },
+            {
+                id: 7,
+                question: "O que é Typosquatting?",
+                options: [
+                    "Agachar enquanto digita",
+                    "Usar domínios com erros de digitação (ex: gogle.com) para enganar",
+                    "Roubar teclados de empresas",
+                    "Um tipo de criptografia"
+                ],
+                correct: 1
+            },
+            {
+                id: 8,
+                question: "Qual o perigo de usar Wi-Fi público sem VPN?",
+                options: [
+                    "A internet fica muito rápida",
+                    "Risco de espionagem (Sniffing) de dados não criptografados",
+                    "O celular descarrega mais rápido",
+                    "Não há perigo algum"
+                ],
+                correct: 1
+            },
+            {
+                id: 9,
+                question: "O que é um 'Zero-Day Exploit'?",
+                options: [
+                    "Um ataque que dura zero dias",
+                    "Exploração de falha conhecida há muito tempo",
+                    "Exploração de falha desconhecida antes de haver correção",
+                    "Um software gratuito por um dia"
+                ],
+                correct: 2
+            },
+            {
+                id: 10,
+                question: "O que o DNS Poisoning faz?",
+                options: [
+                    "Envenena a água do escritório",
+                    "Redireciona URLs corretas para IPs falsos/maliciosos",
+                    "Bloqueia emails de spam",
+                    "Melhora a velocidade do site"
+                ],
+                correct: 1
+            },
+            {
+                id: 11,
+                question: "O que é Drive-by Download?",
+                options: [
+                    "Baixar arquivos enquanto dirige",
+                    "Download automático de malware sem consentimento do usuário",
+                    "Download de drivers de áudio",
+                    "Upload de arquivos para a nuvem"
+                ],
+                correct: 1
+            },
+            {
+                id: 12,
+                question: "O que caracteriza a Engenharia Social?",
+                options: [
+                    "Construir prédios sociais",
+                    "Manipulação psicológica para obter informações confidenciais",
+                    "Programação em redes sociais",
+                    "Manutenção de hardware"
+                ],
+                correct: 1
+            },
+            {
+                id: 13,
+                question: "O que é XSS (Cross-Site Scripting)?",
+                options: [
+                    "Um estilo de CSS avançado",
+                    "Injeção de scripts maliciosos que rodam no navegador da vítima",
+                    "Troca de servidor seguro",
+                    "Um jogo de Xbox"
+                ],
+                correct: 1
+            },
+            {
+                id: 14,
+                question: "O que é um 'Insider Threat'?",
+                options: [
+                    "Ameaça vinda de processadores Intel",
+                    "Ameaça interna (funcionários ou ex-funcionários mal intencionados)",
+                    "Vírus que vem de fora da rede",
+                    "Um software de design"
+                ],
+                correct: 1
+            },
+            {
+                id: 15,
+                question: "Como funciona um ataque de Força Bruta?",
+                options: [
+                    "O hacker quebra o servidor fisicamente",
+                    "Tentativa e erro automatizada para adivinhar senhas",
+                    "Uso de supercomputadores para minerar Bitcoin",
+                    "Forçar o usuário a digitar a senha"
+                ],
+                correct: 1
+            },
+            {
+                id: 16,
+                question: "O que é IoT Exploitation?",
+                options: [
+                    "Exploração de Internet of Things (Tvs, Câmeras) vulneráveis",
+                    "Investimento em Tecnologia",
+                    "Criação de sites internos",
+                    "Instalação de fibra ótica"
+                ],
+                correct: 0
+            },
+            {
+                id: 17,
+                question: "O que é Ransomware (mencionado indiretamente como roubo/bloqueio)?",
+                options: [
+                    "Software que melhora a RAM",
+                    "Malware que sequestra dados e cobra resgate",
+                    "Um tipo de mouse",
+                    "Um protocolo de rede"
+                ],
+                correct: 1
+            },
+            {
+                id: 18,
+                question: "Qual a função do HTTPS?",
+                options: [
+                    "Deixar o site mais bonito",
+                    "Criptografar a comunicação entre usuário e site",
+                    "Aumentar o número de acessos",
+                    "Permitir vídeos em HD"
+                ],
+                correct: 1
+            },
+            {
+                id: 19,
+                question: "O que é um ataque à Cadeia de Suprimentos (Supply Chain)?",
+                options: [
+                    "Roubar caminhões de entrega",
+                    "Comprometer softwares/atualizações na origem antes de chegarem ao usuário",
+                    "Cortar cabos de internet",
+                    "Bloquear compras online"
+                ],
+                correct: 1
+            },
+            {
+                id: 20,
+                question: "O que um Keylogger faz?",
+                options: [
+                    "Registra todas as teclas digitadas pelo usuário",
+                    "Gera chaves de ativação de software",
+                    "Bloqueia o teclado",
+                    "Limpa a tela"
+                ],
+                correct: 0
+            },
+            {
+                id: 21,
+                question: "Qual destes NÃO é um método de proteção?",
+                options: [
+                    "Autenticação de dois fatores (2FA)",
+                    "Uso de VPN",
+                    "Clicar em todos os links de e-mail para verificar",
+                    "Manter softwares atualizados"
+                ],
+                correct: 2
+            },
+            {
+                id: 22,
+                question: "Um 'Botnet' é:",
+                options: [
+                    "Uma rede de robôs de limpeza",
+                    "Uma rede de computadores infectados controlados remotamente",
+                    "Um chat de atendimento automático",
+                    "Um site de apostas"
+                ],
+                correct: 1
+            },
+            {
+                id: 23,
+                question: "Engenharia Social via USB drop (pen drive no chão) visa:",
+                options: [
+                    "Dar presentes aos funcionários",
+                    "Instalar malware quando o curioso conecta o dispositivo",
+                    "Aumentar o armazenamento da empresa",
+                    "Testar as portas USB"
+                ],
+                correct: 1
+            },
+            {
+                id: 24,
+                question: "O que é Spoofing?",
+                options: [
+                    "Falsificar identidade (IP, Email, Caller ID)",
+                    "Limpar o cache do navegador",
+                    "Uma marca de computadores",
+                    "Um erro de servidor"
+                ],
+                correct: 0
+            },
+            {
+                id: 25,
+                question: "Qual a principal vulnerabilidade de senhas '123456'?",
+                options: [
+                    "São muito longas",
+                    "São facilmente adivinhadas por ataques de dicionário/força bruta",
+                    "Ocupam muita memória",
+                    "Não são aceitas em nenhum lugar"
+                ],
+                correct: 1
+            }
+        ];
+
+        // Variável para armazenar as questões selecionadas atualmente
+        let currentQuestions = [];
+
+        /**
+         * Inicializa o Quiz
+         * Lógica: Embaralha o array completo e pega os 10 primeiros.
+         * Isso garante aleatoriedade e rotação de conteúdo.
+         */
+        function initQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            // Embaralhamento (Fisher-Yates Shuffle)
+            const shuffled = [...questionPool].sort(() => 0.5 - Math.random());
+            
+            // Seleciona 10 questões
+            currentQuestions = shuffled.slice(0, 10);
+            
+            currentQuestions.forEach((q, index) => {
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                block.innerHTML = `
+                    <p class="question-text">${index + 1}. ${q.question}</p>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `
+                            <label class="option" id="lbl-${index}-${i}">
+                                <input type="radio" name="q${index}" value="${i}">
+                                ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        /**
+         * Calcula a Nota e Mostra Respostas
+         */
+        function calculateScore() {
+            let score = 0;
+            const btn = document.getElementById('btn-calculate');
+            const resultDisplay = document.getElementById('result-display');
+            
+            // Desativar botão (Regra de Negócio)
+            btn.disabled = true;
+            btn.innerText = "Calculando...";
+            
+            // Processamento
+            currentQuestions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const labels = document.querySelectorAll(`label[id^="lbl-${index}-"]`);
+                
+                // Reseta estilos
+                labels.forEach(l => l.classList.remove('correct-answer', 'wrong-answer'));
+                
+                // Marca a resposta correta visualmente
+                const correctLabel = document.getElementById(`lbl-${index}-${q.correct}`);
+                if(correctLabel) correctLabel.classList.add('correct-answer');
+                
+                if (selected) {
+                    const answer = parseInt(selected.value);
+                    if (answer === q.correct) {
+                        score++;
+                    } else {
+                        // Marca a errada se o usuário selecionou errado
+                        const selectedLabel = document.getElementById(`lbl-${index}-${answer}`);
+                        selectedLabel.classList.add('wrong-answer');
+                    }
+                }
+            });
+
+            // Exibir Resultado
+            setTimeout(() => {
+                const percentage = (score / 10) * 100;
+                let color = percentage >= 70 ? 'var(--success-color)' : 'var(--danger-color)';
+                
+                resultDisplay.innerHTML = `Nota Final: <span style="color:${color}">${score}/10</span> (${percentage}%)`;
+                
+                if(percentage === 100) {
+                    resultDisplay.innerHTML += "<br>👑 Hacker Ético Nível Mestre!";
+                } else if (percentage < 50) {
+                    resultDisplay.innerHTML += "<br>⚠️ Cuidado! Seus dados estão em risco.";
+                }
+
+                btn.innerText = "Concluído";
+            }, 500); // Pequeno delay para UX
+        }
+
+        // Inicia o quiz ao carregar a página
+        window.onload = initQuiz;
+
+    </script>
+</body>
+</html>
